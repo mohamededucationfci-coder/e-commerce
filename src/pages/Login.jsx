@@ -1,0 +1,292 @@
+// Context
+import { LoginAuth } from "../context/Login";
+
+// State
+import { useContext } from "react";
+
+// Component
+import TextFields from "../components/textfield";
+import Buttons from "../components/Button";
+
+// MUI
+import Box from "@mui/material/Box";
+import CardMedia from "@mui/material/CardMedia";
+import Typography from "@mui/material/Typography";
+
+// Icon
+import EmailOutlinedIcon from "@mui/icons-material/EmailOutlined";
+import NoEncryptionOutlinedIcon from "@mui/icons-material/NoEncryptionOutlined";
+import Person2OutlinedIcon from "@mui/icons-material/Person2Outlined";
+import GoogleIcon from "@mui/icons-material/Google";
+import CircularProgress from "@mui/material/CircularProgress";
+
+// Img
+import BeautyImage from "../assets/images/Beauty.jpg";
+
+// Rout
+import { Link } from "react-router-dom";
+import { Container } from "@mui/material";
+
+// Style
+import { inputsStyles } from "../styles/inputsStyle";
+import { styleButton } from "../styles/ButtonStyle";
+
+export default function Login() {
+  const { handleLogin, dataForm, setDataForm, loadingLogin } =
+    useContext(LoginAuth);
+
+  const dataInputs = [
+    {
+      id: 1,
+      type: "email",
+      value: dataForm.email,
+      label: "email address",
+      icon: <EmailOutlinedIcon />,
+      onChange: (event) => {
+        setDataForm({ ...dataForm, email: event.target.value });
+      },
+    },
+    {
+      id: 2,
+      type: "password",
+      value: dataForm.password,
+      label: "password",
+      icon: <NoEncryptionOutlinedIcon />,
+      onChange: (event) => {
+        setDataForm({ ...dataForm, password: event.target.value });
+      },
+    },
+  ];
+
+  return (
+    <Box
+      sx={{
+        width: "100%",
+        height: "100vh",
+        display: "grid",
+        placeItems: "center",
+        textAlign: "center",
+        backgroundImage:
+          "linear-gradient(to right , #FFF1F8 , #FDE5F1 ,#FFF5FA)",
+      }}
+    >
+      <Container maxWidth="lg">
+        <Box
+          sx={{
+            display: "grid",
+            gridTemplateColumns: {
+              xs: "1fr",
+              md: "repeat(2,auto)",
+            },
+          }}
+        >
+          <Box
+            sx={{
+              display: {
+                xs: "none",
+                md: "grid",
+              },
+            }}
+          >
+            <CardMedia
+              sx={{
+                borderRadius: "24px 0px 0px 24px",
+                height: "100%",
+                objectFit: "cover",
+              }}
+              component="img"
+              alt="green iguana"
+              image={BeautyImage}
+            />
+          </Box>
+          <Box
+            sx={{
+              padding: {
+                xs: "24px 16px",
+                md: "28px 18px",
+                lg: "32px 22px",
+              },
+              gap: {
+                xs: "10px",
+                sm: "12px",
+                md: "14px",
+                lg: "16px",
+              },
+              display: "grid",
+              gridTemplateColumns: "1fr",
+              background: "#FFFFFF",
+              borderRadius: { xs: "24px", md: "0 24px 24px 0" },
+              boxShadow: "0 4px 8px 0 rgba(140, 58, 113, 0.0627)",
+            }}
+          >
+            <Box>
+              <Typography
+                variant="h1"
+                sx={{
+                  fontFamily: "Lora",
+                  textTransform: "capitalize",
+                  fontSize: {
+                    xs: "32px",
+                    md: "37px",
+                    lg: "42px",
+                  },
+                  fontWeight: 700,
+                }}
+                gutterBottom
+              >
+                welcome back
+              </Typography>
+              <Typography
+                variant="body2"
+                sx={{
+                  fontFamily: "Inter",
+                  textTransform: "capitalize",
+                  fontSize: {
+                    xs: "14px",
+                    sm: "15px",
+                    md: "16px",
+                    lg: "17px",
+                  },
+                }}
+                gutterBottom
+              >
+                Login to your account and continue shopping for your favorite
+                beauty products.
+              </Typography>
+            </Box>
+            <Box>
+              <Box>
+                <Box
+                  component="form"
+                  sx={{
+                    display: "grid",
+                    gridTemplateColumns: "1fr",
+                    gap: {
+                      xs: "10px",
+                      sm: "12px",
+                      md: "14px",
+                      lg: "16px",
+                    },
+                  }}
+                  onSubmit={handleLogin}
+                >
+                  <Box>
+                    {dataInputs.map((dataInput) => {
+                      return (
+                        <TextFields
+                          sx={inputsStyles}
+                          key={dataInput.id}
+                          type={dataInput.type}
+                          value={dataInput.value}
+                          label={dataInput.label}
+                          icon={dataInput.icon}
+                          onChange={dataInput.onChange}
+                        />
+                      );
+                    })}
+                  </Box>
+
+                  <Buttons
+                    disabled={loadingLogin}
+                    variant="contained"
+                    sx={styleButton}
+                    icon={
+                      loadingLogin ? (
+                        <CircularProgress />
+                      ) : (
+                        <Person2OutlinedIcon />
+                      )
+                    }
+                    title="login"
+                    type="submit"
+                  />
+                </Box>
+                <Box
+                  sx={{
+                    display: "grid",
+                    gridTemplateColumns: "1fr auto 1fr",
+                    alignItems: "center",
+                    gap: {
+                      xs: "10px",
+                      sm: "12px",
+                      md: "14px",
+                      lg: "16px",
+                    },
+                  }}
+                >
+                  <Typography
+                    variant="span"
+                    sx={{ width: "100%", height: "1px", background: "#DADCE6" }}
+                  />
+                  <Typography
+                    variant="span"
+                    sx={{
+                      fontFamily: "Roboto",
+                      textTransform: "capitalize",
+                      fontSize: {
+                        xs: "12px",
+                        sm: "13px",
+                        md: "14px",
+                        lg: "15px",
+                      },
+                    }}
+                  >
+                    or continue with
+                  </Typography>
+                  <Typography
+                    variant="span"
+                    sx={{ width: "100%", height: "1px", background: "#DADCE6" }}
+                  />
+                </Box>
+              </Box>
+              <Box sx={{ display: "grid", gridTemplateColumns: "1fr" }}>
+                {" "}
+                <Buttons
+                  variant="outlined"
+                  sx={{
+                    border: "1px solid #DADCE6",
+                    borderRadius: "12px",
+                    color: "black",
+                    fontFamily: "Roboto",
+                    textTransform: "capitalize",
+                    fontSize: {
+                      xs: "11px",
+                      sm: "12px",
+                      md: "13px",
+                      lg: "14px",
+                    },
+                    fontWeight: 700,
+                  }}
+                  icon={<GoogleIcon sx={{ color: "#FF0062" }} />}
+                  title="continue with google"
+                  type="button"
+                />
+                <Typography
+                  variant="div"
+                  sx={{
+                    fontFamily: "Roboto",
+                    textTransform: "capitalize",
+                    fontSize: {
+                      xs: "12px",
+                      sm: "13px",
+                      md: "14px",
+                      lg: "15px",
+                    },
+                  }}
+                >
+                  don’t have an account?{" "}
+                  <Link
+                    style={{ textDecoration: "none", color: "#FF0062" }}
+                    to={"/register"}
+                  >
+                    create account
+                  </Link>
+                </Typography>
+              </Box>
+            </Box>
+          </Box>
+        </Box>
+      </Container>
+    </Box>
+  );
+}
