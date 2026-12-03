@@ -74,7 +74,7 @@ export default function SubCategoryCard({
         ) : (
           <Box
             component={Link}
-            to={`/${id}`}
+            to={`home/${id}`}
             sx={{
               display: "flex",
               alignItems: "center",

@@ -1,5 +1,5 @@
-// Context
-import { RefreshProduct } from "../context/RefreshProduct";
+// Hook
+import useCategory from "../hooks/Category";
 
 // Component
 import ProductCard from "../components/ProductCard";
@@ -7,37 +7,26 @@ import CategoryBanner from "../components/CategoryBanner";
 import SubCategoryCard from "../components/SubCategoryCard";
 import HeadSections from "../components/HeadSections";
 
-// Function
-import responseCategory from "../services/categoryService";
-
-// Hook
-import { useParams } from "react-router-dom";
-import { useContext, useEffect, useState } from "react";
-
 // MUI
 import { Box, Container, Grid } from "@mui/material";
 
 export default function Category() {
-  const { refresh } = useContext(RefreshProduct);
-  const [productCategory, setProductCategory] = useState([]);
-  const [dataBanner, setDataBanner] = useState();
-  const [dataSubCategory, setDataSubCategory] = useState();
+  const { productCategory, dataBanner, dataSubCategory } = useCategory();
+  const styleCard = {
+    position: "relative",
+    padding: {
+      xs: "6px",
+    },
+    border: "1px solid #E0E0E0",
+    borderRadius: "24px",
 
-  const { id } = useParams();
-  useEffect(() => {
-    const Token = localStorage.getItem("Token");
-    async function handleCategory() {
-      try {
-        const response = await responseCategory({ id, Token });
-        setProductCategory(response.data.data);
-        setDataBanner(response.data.data.banner);
-        setDataSubCategory(response.data.data.images);
-      } catch (error) {
-        console.log(error);
-      }
-    }
-    handleCategory();
-  }, [id, refresh]);
+    display: "grid",
+    gap: { xs: "4px" },
+    boxShadow: "0 6px 16px 0 rgba(0, 0, 0, 0.07)",
+    gridTemplateColumns: "1fr",
+    height: "100%",
+    gridTemplateAreas: `"img" "content" "added"`,
+  };
   return (
     <Box
       sx={{
@@ -95,11 +84,7 @@ export default function Category() {
             return (
               <Grid key={product._id} size={{ xs: 6, sm: 4, md: 3, lg: 2 }}>
                 <ProductCard
-                  style={{
-                    gridTemplateColumns: "1fr",
-                    height: "100%",
-                    gridTemplateAreas: `"img" "content" "added"`,
-                  }}
+                  style={styleCard}
                   border={{ borderRadius: "4px 4px 0 0" }}
                   id={product._id}
                   url={product.images[0].url}

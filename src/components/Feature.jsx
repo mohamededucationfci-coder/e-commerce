@@ -6,7 +6,7 @@ import SecurityOutlinedIcon from "@mui/icons-material/SecurityOutlined";
 import CachedOutlinedIcon from "@mui/icons-material/CachedOutlined";
 import SupportAgentOutlinedIcon from "@mui/icons-material/SupportAgentOutlined";
 
-export default function Feature({style}) {
+export default function Feature({ style }) {
   const dataFeature = [
     {
       id: 1,
@@ -52,9 +52,7 @@ export default function Feature({style}) {
     },
   ];
   return (
-    <Box
-      sx={style}
-    >
+    <Box sx={{ ...style, background: "rgba(252, 235, 245, 1)", borderRadius:"12px" }}>
       {dataFeature.map((item) => {
         return (
           <Box

@@ -1,8 +1,14 @@
 import { Box, Grid, Typography } from "@mui/material";
 
-export default function OrderSummary({ size }) {
+export default function OrderSummary({
+  numItems,
+  Subtotal,
+  Shipping,
+  Discount,
+  Total,
+}) {
   return (
-    <Grid container size={size} sx={{ alignItems: "start" }}>
+    <Grid container sx={{ alignItems: "start" }}>
       <Grid
         sx={{
           width: "100%",
@@ -36,9 +42,9 @@ export default function OrderSummary({ size }) {
               fontSize: { lg: "15px" },
             }}
           >
-            <Typography component="h5">Subtotal (3 Items)</Typography>
+            <Typography component="h5">Subtotal ({numItems} Items)</Typography>
             <Typography component="span" sx={{ fontWeight: "bold" }}>
-              EGP 2,500
+              EGP {Subtotal}
             </Typography>
           </Box>
           <Box
@@ -50,7 +56,7 @@ export default function OrderSummary({ size }) {
             }}
           >
             <Typography component="h5">Shipping ⓘ</Typography>
-            <Typography component="span">EGP 60</Typography>
+            <Typography component="span">EGP {Shipping}</Typography>
           </Box>
           <Box
             sx={{
@@ -63,7 +69,7 @@ export default function OrderSummary({ size }) {
             }}
           >
             <Typography component="h5">Discount</Typography>
-            <Typography component="span">− EGP 100</Typography>
+            <Typography component="span">− EGP {Discount}</Typography>
           </Box>
         </Box>
         <Box component={"hr"} sx={{ background: "#DEDBE3" }} />
@@ -78,7 +84,7 @@ export default function OrderSummary({ size }) {
         >
           <Typography component="h4">Total</Typography>
           <Typography component="span" sx={{ color: "#FF0065" }}>
-            EGP 2,460
+            EGP {Total}
           </Typography>
         </Box>
       </Grid>

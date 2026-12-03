@@ -7,6 +7,7 @@ import CartProvider from "./context/Cart";
 import LoginAuthProvider from "./context/Login";
 import RegisterAuthProvider from "./context/Register";
 import CategoryProvider from "./context/Category";
+import CheckOutProvider from "./context/CheckOut";
 function App() {
   return (
     <DialogProvider>
@@ -14,11 +15,13 @@ function App() {
         <LoginAuthProvider>
           <RefreshProductProvider>
             <CategoryProvider>
-              <CartProvider>
-                <FavoriteProvider>
-                  <AppRoutes />
-                </FavoriteProvider>
-              </CartProvider>
+              <CheckOutProvider>
+                <CartProvider>
+                  <FavoriteProvider>
+                    <AppRoutes />
+                  </FavoriteProvider>
+                </CartProvider>
+              </CheckOutProvider>
             </CategoryProvider>
           </RefreshProductProvider>
         </LoginAuthProvider>

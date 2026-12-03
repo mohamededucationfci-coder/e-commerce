@@ -5,7 +5,7 @@ import { Box, IconButton, Typography } from "@mui/material";
 import AddOutlinedIcon from "@mui/icons-material/AddOutlined";
 import RemoveOutlinedIcon from "@mui/icons-material/RemoveOutlined";
 
-export default function CounterQuantity({ value, setQuantity }) {
+export default function CounterQuantity({ quantity, setQuantity, id }) {
   return (
     <Box
       sx={{
@@ -19,17 +19,21 @@ export default function CounterQuantity({ value, setQuantity }) {
       <Box>
         <IconButton
           onClick={() => {
-            setQuantity(++value);
+            setQuantity((prev) => ({
+              ...prev,
+              [id]: (prev[id] ?? 1) + 1,
+            }));
           }}
         >
           <AddOutlinedIcon />
         </IconButton>
-        {value}
+        {quantity}
         <IconButton
           onClick={() => {
-            if (value > 0) {
-              setQuantity(--value);
-            }
+            setQuantity((prev) => ({
+              ...prev,
+              [id]: Math.max(1, (prev[id] ?? 1) - 1),
+            }));
           }}
         >
           <RemoveOutlinedIcon />

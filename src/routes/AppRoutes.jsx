@@ -16,6 +16,8 @@ import NotFound from "../pages/NotFound.jsx";
 
 // Route
 import { Routes, Route, Navigate } from "react-router-dom";
+import CheckOuts from "../pages/CheckOut.jsx";
+import OrderPlaced from "../pages/OrderPlaced.jsx";
 export default function AppRoutes() {
   return (
     <Routes>
@@ -30,7 +32,7 @@ export default function AppRoutes() {
           }
         />
         <Route
-          path="/:id"
+          path="home/:id"
           element={
             <ProtectedRouteUser>
               <Category />
@@ -38,7 +40,23 @@ export default function AppRoutes() {
           }
         />
         <Route
-          path="/cart"
+          path="home/checkout/:id"
+          element={
+            <ProtectedRouteUser>
+              <CheckOuts />
+            </ProtectedRouteUser>
+          }
+        />
+        <Route
+          path="home/checkout/:id/orderplaced"
+          element={
+            <ProtectedRouteUser>
+              <OrderPlaced />
+            </ProtectedRouteUser>
+          }
+        />
+        <Route
+          path="home/cart"
           element={
             <ProtectedRouteUser>
               <Carts />
@@ -46,7 +64,7 @@ export default function AppRoutes() {
           }
         />
         <Route
-          path="/favorite"
+          path="home/favorite"
           element={
             <ProtectedRouteUser>
               <Favorites />

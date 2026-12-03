@@ -18,8 +18,7 @@ import BeautyImage from "../assets/images/Beauty.jpg";
 
 export default function Landing() {
   const styleFeature = {
-    display: "grid",
-    gridTemplateColumns: `repeat(4,auto)`,
+    display: "flex",
     justifyContent: "start",
     gap: { xs: "25px", md: "40px" },
   };
@@ -102,7 +101,7 @@ export default function Landing() {
                 your beauty essentials.
               </Typography>
             </Box>
-            <Feature sx={styleFeature} />
+            <Feature styleFeature={styleFeature} />
             <Box
               sx={{
                 display: "grid",

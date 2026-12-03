@@ -14,9 +14,10 @@ import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
 import FavoriteBorderOutlinedIcon from "@mui/icons-material/FavoriteBorderOutlined";
 import Person2OutlinedIcon from "@mui/icons-material/Person2Outlined";
 import SearchIcon from "@mui/icons-material/Search";
+import LogoutIcon from "@mui/icons-material/Logout";
 
 // Route
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 // Context
 import { Cart } from "../context/Cart";
@@ -28,11 +29,15 @@ import { useContext, useState } from "react";
 export default function Header() {
   const { cartProduct } = useContext(Cart);
   const { favoriteProduct } = useContext(Favorite);
-
+  const navigate = useNavigate();
   const [valueSearch, setValueSearch] = useState("");
   function handleSearchInput(event) {
     setValueSearch(event.target.value);
   }
+  const handleLogout = () => {
+    localStorage.removeItem("Token");
+    navigate("/login", { replace: true });
+  };
   return (
     <Box component="header">
       <Container
@@ -66,10 +71,20 @@ export default function Header() {
             onChange={handleSearchInput}
           />
         </Box>
-        <Box sx={{ gridArea: "Icons", textAlign: "end" }}>
+        <Box
+          sx={{
+            gridArea: "Icons",
+            textAlign: "end",
+            display: "grid",
+            alignItems: "center",
+            gridTemplateColumns: "repeat(4,auto)",
+            justifyContent: "end",
+            gap: "5px",
+          }}
+        >
           <IconButton
             component={Link}
-            to="/cart"
+            to="home/cart"
             aria-label="show 4 unread messages"
           >
             <Badge
@@ -87,7 +102,7 @@ export default function Header() {
           </IconButton>
           <IconButton
             component={Link}
-            to="/favorite"
+            to="home/favorite"
             aria-label="show 4 unread messages"
           >
             <Badge
@@ -103,9 +118,12 @@ export default function Header() {
               <FavoriteBorderOutlinedIcon sx={{ color: "#090909" }} />
             </Badge>
           </IconButton>
-          <IconButton component={Link} to="/profile" aria-label="delete">
-            <Person2OutlinedIcon sx={{ color: "#090909" }} />
-          </IconButton>
+
+          <LogoutIcon
+            onClick={() => {
+              handleLogout();
+            }}
+          />
         </Box>
         <Box sx={{ gridArea: "navBar" }}>
           <NavBar

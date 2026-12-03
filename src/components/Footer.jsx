@@ -129,6 +129,7 @@ export default function Footer() {
                 {dataDeveloper.map((person) => {
                   return (
                     <Box
+                      key={person.id}
                       sx={{
                         background: "#150F18",
                         maxWidth: "250px",
@@ -150,7 +151,6 @@ export default function Footer() {
                         sx={{ fontSize: 12, color: "#25d366" }}
                       />{" "}
                       <Link
-                        key={person.id}
                         href={`https://wa.me/2${person.phone}`}
                         sx={{
                           ...styleContent,

@@ -35,7 +35,7 @@ export default function NavBar({ position, sx, colorLink, colorLinkActive }) {
       {categories?.map((category) => {
         return (
           <Box component="li" key={category._id}>
-            <NavLink to={`/${category._id}`}>{category.name}</NavLink>
+            <NavLink to={`home/${category._id}`}>{category.name}</NavLink>
           </Box>
         );
       })}

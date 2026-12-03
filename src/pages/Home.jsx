@@ -1,3 +1,6 @@
+// Custom Hook
+import useHome from "../hooks/Home";
+
 // MUI
 import { Box, Container, Grid } from "@mui/material";
 
@@ -10,32 +13,29 @@ import SubCategoryCard from "../components/SubCategoryCard";
 import beautyimghome from "../assets/images/beautyimghome.jpg";
 
 // Hook
-import { useContext, useEffect, useState } from "react";
-
-// Function Services
-import { responseAllProducts } from "../services/product";
+import { useContext } from "react";
 
 // Context
 import { Category } from "../context/Category";
 import ProductCard from "../components/ProductCard";
-import { RefreshProduct } from "../context/RefreshProduct";
 
 export default function Home() {
   const { categories } = useContext(Category);
-  const [dataProduct, setDataProduct] = useState([]);
-  const { refresh } = useContext(RefreshProduct);
+  const { dataProduct } = useHome();
+  const styleCard = {
+    position: "relative",
+    padding: {
+      xs: "6px",
+    },
+    border: "1px solid #E0E0E0",
+    borderRadius: "24px",
 
-  useEffect(() => {
-    async function handleProduct() {
-      try {
-        const response = await responseAllProducts();
-        setDataProduct(response.data.data);
-      } catch (error) {
-        console.log(error);
-      }
-    }
-    handleProduct();
-  }, [refresh]);
+    display: "grid",
+    gap: { xs: "4px" },
+    boxShadow: "0 6px 16px 0 rgba(0, 0, 0, 0.07)",
+    gridTemplateColumns: "1fr",
+    gridTemplateAreas: `"img" "content" "added"`,
+  };
 
   return (
     <Box
@@ -92,10 +92,7 @@ export default function Home() {
             return product.rating > 3 ? (
               <Grid key={product._id} size={{ xs: 6, sm: 4, md: 3, lg: 2 }}>
                 <ProductCard
-                  style={{
-                    gridTemplateColumns: "1fr",
-                    gridTemplateAreas: `"img" "content" "added"`,
-                  }}
+                  style={styleCard}
                   border={{ borderRadius: "4px 4px 0 0" }}
                   id={product._id}
                   url={product.images[0].url}
