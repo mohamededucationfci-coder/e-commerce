@@ -7,12 +7,11 @@ import { Badge, Box, Container, IconButton } from "@mui/material";
 // Component
 import NavBar from "./NavBar";
 import BrandLogo from "./BrandLogo";
-import TextFields from "./textfield";
+import TextFields from "./TextField";
 
 // Icon
 import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
 import FavoriteBorderOutlinedIcon from "@mui/icons-material/FavoriteBorderOutlined";
-import Person2OutlinedIcon from "@mui/icons-material/Person2Outlined";
 import SearchIcon from "@mui/icons-material/Search";
 import LogoutIcon from "@mui/icons-material/Logout";
 

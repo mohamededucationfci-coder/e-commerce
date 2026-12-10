@@ -15,7 +15,7 @@ import {
 
 // Component
 import CategoryBanner from "../components/CategoryBanner";
-import TextFields from "../components/textfield";
+import TextFields from "../components/TextField";
 import OrderSummary from "../components/OrderSummary";
 
 // Context
@@ -38,7 +38,7 @@ import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
 import { inputsStyles } from "../styles/inputsStyle";
 
 // Service
-import {responseAddOrder} from "../services/order";
+import { responseAddOrder } from "../services/order";
 
 export default function CheckOuts() {
   const { orderSummary } = useContext(CheckOut);
