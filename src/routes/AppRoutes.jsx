@@ -22,7 +22,6 @@ export default function AppRoutes() {
   return (
     <Routes>
       <Route element={<LayoutUser />}>
-        <Route path="*" element={<NotFound />} />
         <Route
           path="/home"
           element={
@@ -33,6 +32,14 @@ export default function AppRoutes() {
         />
         <Route
           path="/home/:id"
+          element={
+            <ProtectedRouteUser>
+              <Category />
+            </ProtectedRouteUser>
+          }
+        />
+        <Route
+          path="/:id"
           element={
             <ProtectedRouteUser>
               <Category />
@@ -95,6 +102,7 @@ export default function AppRoutes() {
             </ProtectRouteAdmin>
           }
         />
+        <Route path="*" element={<NotFound />} />
       </Route>
       <Route path="/" element={<Navigate to="/landing" replace />} />
       <Route path="/landing" element={<Landing />} />
