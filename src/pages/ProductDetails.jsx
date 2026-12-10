@@ -111,7 +111,6 @@ export default function ProductsDetails() {
                 onClick={() => handleOrderSummary(quantity)}
                 sx={{
                   padding: "5px 30px",
-                  width: "100%",
                   backgroundImage: "linear-gradient(60deg , #FF3988 , #FF0059)",
                   color: "white",
                   gap: "2px",

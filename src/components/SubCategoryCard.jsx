@@ -48,11 +48,16 @@ export default function SubCategoryCard({
         }}
       >
         <Typography
-          component="h4"
+          component="h2"
           sx={{
             m: 0,
             fontFamily: "Inter",
-            fontSize: "14px",
+            fontSize: {
+              xs: "13px",
+              sm: "14px",
+              md: "15px",
+              lg: "16px",
+            },
             fontWeight: 600,
             lineHeight: "20px",
           }}
@@ -64,7 +69,12 @@ export default function SubCategoryCard({
           <Typography
             sx={{
               fontFamily: "Inter",
-              fontSize: "14px",
+              fontSize: {
+                xs: "12px",
+                sm: "13px",
+                md: "14px",
+                lg: "15px",
+              },
               lineHeight: "20px",
               color: "#8F8F8F",
             }}
@@ -74,13 +84,18 @@ export default function SubCategoryCard({
         ) : (
           <Box
             component={Link}
-            to={`home/${id}`}
+            to={`/home/${id}`}
             sx={{
               display: "flex",
               alignItems: "center",
               gap: "4px",
               fontFamily: "Inter",
-              fontSize: "14px",
+              fontSize: {
+                xs: "13px",
+                sm: "14px",
+                md: "14px",
+                lg: "15px",
+              },
               fontWeight: 500,
               lineHeight: "20px",
               color: "#FF0757",

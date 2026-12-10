@@ -129,7 +129,6 @@ export default function Carts() {
                     <Button
                       sx={{
                         padding: "5px 30px",
-                        width: "100%",
                         backgroundImage:
                           "linear-gradient(60deg , #FF3988 , #FF0059)",
                         color: "white",
@@ -154,20 +153,33 @@ export default function Carts() {
             ) : (
               <Grid
                 sx={{
-                  background: "#FDE7EF",
+                  textTransform: "capitalize",
+                  background: "rgba(252, 235, 245, 1)",
                   borderRadius: "16px",
                   width: "100%",
                   display: "grid",
                   placeItems: "center",
-                  padding: {
-                    xs: "8px",
-                    md: "12px",
-                    lg: "16px",
-                  },
+                  padding: { xs: "6px", sm: "8px", lg: "10px" },
                 }}
               >
-                <Typography variant="h4">Your cart is empty! </Typography>
-                <Typography variant="body1">
+                <Typography
+                  variant="h4"
+                  sx={{
+                    fontSize: { xs: "20px", sm: "24px", lg: "28px" },
+                    fontWeight: 500,
+                    textAlign: "center",
+                  }}
+                >
+                  Your cart is empty !{" "}
+                </Typography>
+                <Typography
+                  variant="body1"
+                  sx={{
+                    fontSize: { xs: "14px", sm: "15px", lg: "16px" },
+                    fontWeight: 400,
+                    textAlign: "center",
+                  }}
+                >
                   looks like you haven't added anything to your cart yet. browse
                   our products and add your favorites.
                 </Typography>
@@ -176,9 +188,12 @@ export default function Carts() {
           </Grid>
         }
         <Feature
+          position="cart"
           style={{
+            background: "rgba(252, 235, 245, 1)",
             display: "grid",
             justifyItems: "center",
+            gap: "16px",
             gridTemplateColumns: {
               xs: "repeat(2,auto)",
               sm: "repeat(4,auto)",

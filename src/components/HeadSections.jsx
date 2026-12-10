@@ -21,15 +21,13 @@ export default function HeadSections({ quantity, title }) {
         textTransform: "capitalize",
       }}
     >
-      <Typography sx={styleHead} variant="h3">
+      <Typography sx={styleHead} variant="h2" component="h2">
         {title}{" "}
       </Typography>
-      {quantity && (
-        <Typography
-          sx={{ ...styleHead, color: "#FF0065" }}
-          component="span"
-        >{`${quantity} ( items )`}</Typography>
-      )}
+      <Typography
+        sx={{ ...styleHead, color: "#FF0065" }}
+        component="span"
+      >{`${quantity} ( items )`}</Typography>
     </Box>
   );
 }

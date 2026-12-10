@@ -25,7 +25,7 @@ export default function CategoryBanner({
       <Box sx={{ display: "grid", gridTemplateColumns: "1fr", gap: "5px" }}>
         {category ? (
           <Typography
-            variant="h3"
+            variant="body1"
             sx={{
               display: "flex",
               alignItems: "center",

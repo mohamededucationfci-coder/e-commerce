@@ -1,5 +1,5 @@
 import axios from "axios";
-export default async function responseOrder({
+export async function responseAddOrder({
   id,
   contact,
   shippingAddress,
@@ -14,6 +14,26 @@ export default async function responseOrder({
         shippingAddress: shippingAddress,
         deliveryMethod: deliveryMethod,
       },
+      {
+        headers: {
+          Authorization: `Bearer ${Token}`,
+        },
+      },
+    );
+
+    return response;
+  } catch (error) {
+    console.log("Full Error:", error.response?.data);
+    console.log("Validation Errors:", error.response?.data?.errors);
+    throw error;
+  }
+}
+export async function responseGetOrders() {
+  const Token = localStorage.getItem("Token");
+  try {
+    const response = await axios.get(
+      `https://beauty-ecommerce-backend.vercel.app/api/orders/my-orders`,
+
       {
         headers: {
           Authorization: `Bearer ${Token}`,

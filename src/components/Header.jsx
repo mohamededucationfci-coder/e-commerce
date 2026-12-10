@@ -57,7 +57,7 @@ export default function Header() {
       >
         <Box sx={{ gridArea: "brandLogo" }}>
           <BrandLogo
-            variant="h2"
+            variant="body1"
             sx={{ fontSize: "28px", fontFamily: "Lora" }}
           />
         </Box>

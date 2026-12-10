@@ -2,10 +2,10 @@
 import { LoginAuth } from "../context/Login";
 
 // State
-import { useContext } from "react";
+import { useContext, useState } from "react";
 
 // Component
-import TextFields from "../components/textfield";
+import TextFields from "../components/TextField";
 import Buttons from "../components/Button";
 
 // MUI
@@ -19,11 +19,12 @@ import NoEncryptionOutlinedIcon from "@mui/icons-material/NoEncryptionOutlined";
 import Person2OutlinedIcon from "@mui/icons-material/Person2Outlined";
 import GoogleIcon from "@mui/icons-material/Google";
 import CircularProgress from "@mui/material/CircularProgress";
+import VisibilityOff from "@mui/icons-material/VisibilityOff";
 
 // Img
 import BeautyImage from "../assets/images/Beauty.jpg";
 
-// Rout
+// Route
 import { Link } from "react-router-dom";
 import { Container } from "@mui/material";
 
@@ -34,7 +35,8 @@ import { styleButton } from "../styles/ButtonStyle";
 export default function Login() {
   const { handleLogin, dataForm, setDataForm, loadingLogin } =
     useContext(LoginAuth);
-
+  const [typeInputPassword, setTypeInputPassword] = useState("password");
+  const [iconInputPassword, setIconInputPassword] = useState(<VisibilityOff />);
   const dataInputs = [
     {
       id: 1,
@@ -42,16 +44,18 @@ export default function Login() {
       value: dataForm.email,
       label: "email address",
       icon: <EmailOutlinedIcon />,
+      eyeIcon: undefined,
       onChange: (event) => {
         setDataForm({ ...dataForm, email: event.target.value });
       },
     },
     {
       id: 2,
-      type: "password",
+      type: typeInputPassword,
       value: dataForm.password,
       label: "password",
       icon: <NoEncryptionOutlinedIcon />,
+      eyeIcon: iconInputPassword,
       onChange: (event) => {
         setDataForm({ ...dataForm, password: event.target.value });
       },
@@ -76,7 +80,7 @@ export default function Login() {
             display: "grid",
             gridTemplateColumns: {
               xs: "1fr",
-              md: "repeat(2,auto)",
+              md: "repeat(2,1fr)",
             },
           }}
         >
@@ -99,12 +103,13 @@ export default function Login() {
               image={BeautyImage}
             />
           </Box>
+
           <Box
             sx={{
               padding: {
-                xs: "24px 16px",
-                md: "28px 18px",
-                lg: "32px 22px",
+                xs: "8px 20px",
+                md: "14px 30px",
+                lg: "16px 40px",
               },
               gap: {
                 xs: "10px",
@@ -126,9 +131,10 @@ export default function Login() {
                   fontFamily: "Lora",
                   textTransform: "capitalize",
                   fontSize: {
-                    xs: "32px",
-                    md: "37px",
-                    lg: "42px",
+                    xs: "28px",
+                    sm: "32px",
+                    md: "36px",
+                    lg: "40px",
                   },
                   fontWeight: 700,
                 }}
@@ -136,17 +142,20 @@ export default function Login() {
               >
                 welcome back
               </Typography>
+
               <Typography
                 variant="body2"
                 sx={{
+                  color: "#696969",
                   fontFamily: "Inter",
                   textTransform: "capitalize",
                   fontSize: {
-                    xs: "14px",
-                    sm: "15px",
-                    md: "16px",
-                    lg: "17px",
+                    xs: "12px",
+                    sm: "13px",
+                    md: "14px",
+                    lg: "15px",
                   },
+                  fontWeight: 400,
                 }}
                 gutterBottom
               >
@@ -154,8 +163,21 @@ export default function Login() {
                 beauty products.
               </Typography>
             </Box>
-            <Box>
-              <Box>
+
+            <Box
+              sx={{
+                display: "grid",
+                gridTemplateColumns: "1fr",
+                gap: { xs: "10px", sm: "12px", md: "14px", lg: "16px" },
+              }}
+            >
+              <Box
+                sx={{
+                  display: "grid",
+                  gridTemplateColumns: "1fr",
+                  gap: { xs: "10px", sm: "12px", md: "14px", lg: "16px" },
+                }}
+              >
                 <Box
                   component="form"
                   sx={{
@@ -170,7 +192,13 @@ export default function Login() {
                   }}
                   onSubmit={handleLogin}
                 >
-                  <Box>
+                  <Box
+                    sx={{
+                      display: "grid",
+                      gridTemplateColumns: "1fr",
+                      gap: { xs: "10px", sm: "12px", md: "14px", lg: "16px" },
+                    }}
+                  >
                     {dataInputs.map((dataInput) => {
                       return (
                         <TextFields
@@ -180,7 +208,10 @@ export default function Login() {
                           value={dataInput.value}
                           label={dataInput.label}
                           icon={dataInput.icon}
+                          eyeIcon={dataInput.eyeIcon}
                           onChange={dataInput.onChange}
+                          setType={setTypeInputPassword}
+                          setIcon={setIconInputPassword}
                         />
                       );
                     })}
@@ -189,7 +220,16 @@ export default function Login() {
                   <Buttons
                     disabled={loadingLogin}
                     variant="contained"
-                    sx={styleButton}
+                    sx={{
+                      ...styleButton,
+                      fontSize: {
+                        xs: "13px",
+                        sm: "13px",
+                        md: "14px",
+                        lg: "14px",
+                      },
+                      fontWeight: 600,
+                    }}
                     icon={
                       loadingLogin ? (
                         <CircularProgress />
@@ -201,6 +241,7 @@ export default function Login() {
                     type="submit"
                   />
                 </Box>
+
                 <Box
                   sx={{
                     display: "grid",
@@ -218,65 +259,81 @@ export default function Login() {
                     variant="span"
                     sx={{ width: "100%", height: "1px", background: "#DADCE6" }}
                   />
+
                   <Typography
                     variant="span"
                     sx={{
-                      fontFamily: "Roboto",
+                      color: "#8F8F8F",
+                      fontFamily: "Inter",
                       textTransform: "capitalize",
                       fontSize: {
-                        xs: "12px",
-                        sm: "13px",
-                        md: "14px",
-                        lg: "15px",
+                        xs: "10px",
+                        sm: "11px",
+                        md: "12px",
+                        lg: "12px",
                       },
+                      fontWeight: 500,
                     }}
                   >
                     or continue with
                   </Typography>
+
                   <Typography
                     variant="span"
                     sx={{ width: "100%", height: "1px", background: "#DADCE6" }}
                   />
                 </Box>
               </Box>
-              <Box sx={{ display: "grid", gridTemplateColumns: "1fr" }}>
-                {" "}
+
+              <Box
+                sx={{
+                  display: "grid",
+                  gridTemplateColumns: "1fr",
+                  gap: { xs: "10px", sm: "12px", md: "14px", lg: "16px" },
+                }}
+              >
                 <Buttons
                   variant="outlined"
                   sx={{
                     border: "1px solid #DADCE6",
                     borderRadius: "12px",
                     color: "black",
-                    fontFamily: "Roboto",
+                    fontFamily: "Inter",
                     textTransform: "capitalize",
                     fontSize: {
-                      xs: "11px",
-                      sm: "12px",
+                      xs: "12px",
+                      sm: "13px",
                       md: "13px",
                       lg: "14px",
                     },
-                    fontWeight: 700,
+                    fontWeight: 600,
                   }}
                   icon={<GoogleIcon sx={{ color: "#FF0062" }} />}
                   title="continue with google"
                   type="button"
                 />
+
                 <Typography
                   variant="div"
                   sx={{
-                    fontFamily: "Roboto",
+                    fontFamily: "Inter",
                     textTransform: "capitalize",
                     fontSize: {
                       xs: "12px",
                       sm: "13px",
                       md: "14px",
-                      lg: "15px",
+                      lg: "14px",
                     },
+                    fontWeight: 400,
                   }}
                 >
                   don’t have an account?{" "}
                   <Link
-                    style={{ textDecoration: "none", color: "#FF0062" }}
+                    style={{
+                      textDecoration: "none",
+                      color: "#FF0062",
+                      fontWeight: 600,
+                    }}
                     to={"/register"}
                   >
                     create account

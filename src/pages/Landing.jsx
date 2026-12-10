@@ -18,10 +18,14 @@ import BeautyImage from "../assets/images/Beauty.jpg";
 
 export default function Landing() {
   const styleFeature = {
-    display: "flex",
-    justifyContent: "start",
-    gap: { xs: "25px", md: "40px" },
+    display: "grid",
+    justifyItems: "center",
+    gridTemplateColumns: {
+      xs: "1fr 1fr",
+      md: "repeat(4,1fr)",
+    },
   };
+
   return (
     <Box
       sx={{
@@ -29,7 +33,6 @@ export default function Landing() {
           "linear-gradient(to right , #FFFCFE , #FFF5FA ,#FACBDF)",
         height: "100vh",
         display: "grid",
-
         placeItems: "center",
       }}
     >
@@ -58,37 +61,41 @@ export default function Landing() {
                 textTransform: "uppercase",
                 color: "#FF0062",
                 fontFamily: "Inter",
-                fontWeight: "bold",
+                fontWeight: 700,
                 fontSize: {
-                  xs: "",
-                  sm: "",
-                  md: "",
+                  xs: "13px",
+                  sm: "14px",
+                  md: "16px",
                   lg: "19px",
                 },
               }}
             >
               welcome to bariq
             </Typography>
+
             <Box>
               <Typography
                 variant="h1"
                 sx={{
                   textTransform: "capitalize",
                   fontFamily: "Lora",
-                  fontWeight: "700",
+                  fontWeight: 700,
                   fontSize: {
-                    xs: "32px",
-                    md: "37px",
+                    xs: "30px",
+                    sm: "34px",
+                    md: "38px",
                     lg: "42px",
                   },
                 }}
               >
                 discover your beauty
               </Typography>
+
               <Typography
                 variant="body1"
                 sx={{
                   fontFamily: "Inter",
+                  fontWeight: 400,
                   fontSize: {
                     xs: "14px",
                     sm: "15px",
@@ -101,7 +108,9 @@ export default function Landing() {
                 your beauty essentials.
               </Typography>
             </Box>
-            <Feature styleFeature={styleFeature} />
+
+            <Feature style={styleFeature} />
+
             <Box
               sx={{
                 display: "grid",
@@ -119,6 +128,7 @@ export default function Landing() {
                   type="button"
                 />
               </Link>
+
               <Link to={`/register`}>
                 <Buttons
                   disabled={false}
@@ -131,6 +141,7 @@ export default function Landing() {
               </Link>
             </Box>
           </Box>
+
           <Box
             sx={{
               display: {

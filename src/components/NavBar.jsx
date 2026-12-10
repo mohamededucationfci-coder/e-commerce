@@ -27,7 +27,7 @@ export default function NavBar({ position, sx, colorLink, colorLinkActive }) {
         },
         gridTemplateColumns:
           position === "head"
-            ? `repeat(${categories?.length + 1}, auto)`
+            ? `repeat(${categories?.length + 2}, auto)`
             : undefined,
       }}
     >
@@ -35,10 +35,11 @@ export default function NavBar({ position, sx, colorLink, colorLinkActive }) {
       {categories?.map((category) => {
         return (
           <Box component="li" key={category._id}>
-            <NavLink to={`home/${category._id}`}>{category.name}</NavLink>
+            <NavLink to={`/${category._id}`}>{category.name}</NavLink>
           </Box>
         );
       })}
+      <NavLink to={`/orders`}>orders</NavLink>
     </Box>
   );
 }

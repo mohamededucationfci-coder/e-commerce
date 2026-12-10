@@ -90,22 +90,34 @@ export default function Favorites() {
           ) : (
             <Grid
               sx={{
-                background: "#FDE7EF",
+                textTransform:"capitalize",
+                background: "rgba(252, 235, 245, 1)",
                 borderRadius: "16px",
                 width: "100%",
                 display: "grid",
                 placeItems: "center",
-                padding: {
-                  xs: "8px",
-                  md: "12px",
-                  lg: "16px",
-                },
+                padding: { xs: "6px", sm: "8px", lg: "10px" },
               }}
             >
-              <Typography variant="h4">
-                no items in your wishlist yet!
+              <Typography
+                variant="h4"
+                sx={{
+                  fontSize: { xs: "20px", sm: "24px", lg: "28px" },
+                  fontWeight: 500,
+                  textAlign: "center",
+                  
+                }}
+              >
+                no items in your wishlist yet !
               </Typography>
-              <Typography variant="body1">
+              <Typography
+                variant="body1"
+                sx={{
+                  fontSize: { xs: "14px", sm: "15px", lg: "16px" },
+                  fontWeight: 400,
+                  textAlign: "center",
+                }}
+              >
                 Start adding your favorite products by clicking the ♡ icon while
                 shopping.
               </Typography>

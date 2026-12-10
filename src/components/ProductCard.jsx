@@ -52,7 +52,9 @@ export default function ProductCard({
     gap: "2px",
     textTransform: "capitalize",
     fontSize: {
-      xs: "14px",
+      xs: "13px",
+      sm: "14px",
+      lg: "15px",
     },
     borderRadius: "24px",
   };
@@ -87,6 +89,7 @@ export default function ProductCard({
           <Typography
             gutterBottom
             variant="h3"
+            component="h3"
             sx={{
               fontFamily: "Inter",
               margin: 0,
@@ -95,6 +98,8 @@ export default function ProductCard({
               fontSize: {
                 // lg
                 xs: "12px",
+                sm: "13px",
+                lg: "14px",
               },
               fontWeight: 500,
             }}
@@ -105,11 +110,13 @@ export default function ProductCard({
             variant="body2"
             sx={{
               fontFamily: "Inter",
-              fontWeight: "600",
+              fontWeight: 600,
               textTransform: "capitalize",
               fontSize: {
                 // lg
                 xs: "14px",
+                sm: "15px",
+                lg: "16px",
               },
             }}
           >
@@ -130,7 +137,7 @@ export default function ProductCard({
               sx={{
                 fontFamily: "Inter",
                 color: "#FFAE00",
-                fontSize: { xs: "12px" },
+                fontSize: { xs: "14px", lg: "16px" },
               }}
             />
             <Typography
@@ -141,7 +148,9 @@ export default function ProductCard({
                 color: "#FF4085",
                 fontSize: {
                   xs: "12px",
+                  lg: "13px",
                 },
+                fontWeight: 600,
               }}
             >
               {rating}
@@ -154,7 +163,9 @@ export default function ProductCard({
                 color: "#93939E",
                 fontSize: {
                   xs: "12px",
+                  lg: "13px",
                 },
+                fontWeight: 400,
               }}
             >
               {" "}
@@ -163,11 +174,26 @@ export default function ProductCard({
           </Box>
           <Typography component="div">
             {stock > 0 ? (
-              <Typography component="span" sx={{ color: "#009719" }}>
+              <Typography
+                component="span"
+                sx={{
+                  color: "#009719",
+                  fontSize: { xs: "12px", lg: "13px" },
+                  fontWeight: 500,
+                }}
+              >
                 in stock
               </Typography>
             ) : (
-              <Typography component="span">out of stock</Typography>
+              <Typography
+                component="span"
+                sx={{
+                  fontSize: { xs: "12px", lg: "13px" },
+                  fontWeight: 500,
+                }}
+              >
+                out of stock
+              </Typography>
             )}
           </Typography>
           <Typography
@@ -176,10 +202,12 @@ export default function ProductCard({
               color: "#FF0054",
               fontFamily: "Inter",
               textTransform: "uppercase",
-              fontWeight: "600",
+              fontWeight: 700,
               fontSize: {
                 //Lg
                 xs: "16px",
+                sm: "17px",
+                lg: "18px",
               },
             }}
           >
@@ -220,7 +248,7 @@ export default function ProductCard({
               }}
               sx={{
                 ...styleButton,
-                fontWeight: 500,
+                fontWeight: 600,
                 "&.Mui-disabled": {
                   background: "#FF4085",
                   opacity: 0.7,
@@ -273,7 +301,7 @@ export default function ProductCard({
           </CardActions>
         )}
         {position === `details` ? undefined : (
-          <Link to={`/home/products/${id}`}>
+          <Link to={`/home/products/${id}`} aria-label={`View ${title}`}>
             <CardActions
               sx={{
                 padding: 0,

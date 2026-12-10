@@ -38,7 +38,7 @@ import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
 import { inputsStyles } from "../styles/inputsStyle";
 
 // Service
-import responseOrder from "../services/order";
+import {responseAddOrder} from "../services/order";
 
 export default function CheckOuts() {
   const { orderSummary } = useContext(CheckOut);
@@ -153,7 +153,7 @@ export default function CheckOuts() {
 
   async function handleOrder() {
     try {
-      const response = await responseOrder({
+      const response = await responseAddOrder({
         id,
         contact,
         shippingAddress,
@@ -168,7 +168,22 @@ export default function CheckOuts() {
 
   return (
     <Box>
-      <Container maxWidth="xl">
+      <Container
+        maxWidth="xl"
+        sx={{
+          display: "grid",
+          gridTemplateColumns: {
+            xs: "minmax(0, 1fr)",
+            md: "minmax(0, 1fr) 320px",
+            lg: "minmax(0, 1fr) 360px",
+          },
+          columnGap: { md: "28px" },
+          rowGap: { xs: "16px", md: "24px" },
+          alignItems: "start",
+          paddingBottom: "32px",
+          "& > :first-child": { gridColumn: "1 / -1" },
+        }}
+      >
         <CategoryBanner
           srcIMG={cartImg}
           title="Shopping Cart"
@@ -180,12 +195,31 @@ export default function CheckOuts() {
           onSubmit={(e) => e.preventDefault()}
           sx={{
             display: "grid",
-            gridTemplateColumns: {
-              xs: "1fr",
-              md: "repeat(2, 1fr)",
+            gridTemplateColumns: "minmax(0, 1fr)",
+            gap: "16px",
+            alignItems: "start",
+            boxSizing: "border-box",
+            minWidth: 0,
+            background: "#fff",
+            border: "1px solid #ECECEC",
+            borderRadius: "16px",
+            padding: { xs: "12px", sm: "20px" },
+            // كل سكشن (Contact / Shipping / Delivery) يبقى كارت
+            "& > div": {
+              boxSizing: "border-box",
+              minWidth: 0,
+              background: "#fff",
+              border: "1px solid #ECECEC",
+              borderRadius: "12px",
+              padding: { xs: "12px", sm: "16px" },
             },
-            gap: "30px",
-            marginTop: "30px",
+            // عناوين السكاشن
+            "& .MuiTypography-h4": {
+              fontFamily: "'Lora', Georgia, serif",
+              fontWeight: 700,
+              fontSize: { xs: "17px", sm: "19px" },
+              marginBottom: "16px",
+            },
           }}
         >
           <Box>
@@ -193,7 +227,18 @@ export default function CheckOuts() {
               Contact Information
             </Typography>
 
-            <Box sx={{ display: "grid", gap: "20px" }}>
+            <Box
+              sx={{
+                display: "grid",
+                gap: "16px",
+                gridTemplateColumns: {
+                  xs: "minmax(0, 1fr)",
+                  sm: "repeat(3, minmax(0, 1fr))",
+                  md: "repeat(2, minmax(0, 1fr))",
+                  lg: "repeat(3, minmax(0, 1fr))",
+                },
+              }}
+            >
               {dataContact.map((info) => (
                 <TextFields
                   sx={inputsStyles}
@@ -213,7 +258,16 @@ export default function CheckOuts() {
               Shipping Address
             </Typography>
 
-            <Box sx={{ display: "grid", gap: "20px" }}>
+            <Box
+              sx={{
+                display: "grid",
+                gap: "16px",
+                gridTemplateColumns: {
+                  xs: "minmax(0, 1fr)",
+                  sm: "repeat(2, minmax(0, 1fr))",
+                },
+              }}
+            >
               {dataAddress.map((info) => (
                 <TextFields
                   sx={inputsStyles}
@@ -233,15 +287,67 @@ export default function CheckOuts() {
               Delivery Method
             </Typography>
 
-            <FormControl component="fieldset">
+            <FormControl component="fieldset" sx={{ width: "100%" }}>
               <RadioGroup
                 name="delivery-method"
                 value={deliveryMethod}
                 onChange={(e) => setDeliveryMethod(e.target.value)}
+                sx={{ gap: "10px", width: "100%" }}
               >
                 <FormControlLabel
                   value="standard"
                   control={<Radio />}
+                  sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    margin: 0,
+                    width: "100%",
+                    boxSizing: "border-box",
+                    padding: { xs: "6px 8px", sm: "8px 16px 8px 8px" },
+                    border: "1px solid #E5E5E5",
+                    borderRadius: "10px",
+                    background: "#fff",
+                    fontFamily: "'Inter', Arial, sans-serif",
+                    transition: "all .2s",
+                    "&:has(.Mui-checked)": {
+                      borderColor: "rgba(255, 0, 89, 1)",
+                      background: "rgba(255, 0, 89, 0.04)",
+                    },
+                    "& .MuiRadio-root": { color: "#9E9E9E" },
+                    "& .MuiRadio-root.Mui-checked": {
+                      color: "rgba(255, 0, 89, 1)",
+                    },
+                    "& .MuiFormControlLabel-label": {
+                      flex: 1,
+                      minWidth: 0,
+                      display: "grid",
+                      gridTemplateColumns: "auto minmax(0, 1fr) auto",
+                      alignItems: "center",
+                      columnGap: { xs: "12px", sm: "24px" },
+                      fontFamily: "inherit",
+                    },
+                    "& .MuiFormControlLabel-label > div:nth-of-type(1) svg": {
+                      display: "block",
+                      color: "#555",
+                      fontSize: { xs: "26px", sm: "32px" },
+                    },
+                    "& h5": {
+                      fontFamily: "inherit",
+                      fontWeight: 700,
+                      fontSize: { xs: "13px", sm: "14px" },
+                    },
+                    "& p": {
+                      margin: 0,
+                      fontFamily: "inherit",
+                      color: "#555",
+                      fontSize: { xs: "11px", sm: "12px" },
+                    },
+                    "& .MuiFormControlLabel-label > div:nth-of-type(3)": {
+                      fontWeight: 700,
+                      whiteSpace: "nowrap",
+                      fontSize: { xs: "13px", sm: "14px" },
+                    },
+                  }}
                   label={
                     <>
                       <Box>
@@ -260,6 +366,57 @@ export default function CheckOuts() {
                 <FormControlLabel
                   value="express"
                   control={<Radio />}
+                  sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    margin: 0,
+                    width: "100%",
+                    boxSizing: "border-box",
+                    padding: { xs: "6px 8px", sm: "8px 16px 8px 8px" },
+                    border: "1px solid #E5E5E5",
+                    borderRadius: "10px",
+                    background: "#fff",
+                    fontFamily: "'Inter', Arial, sans-serif",
+                    transition: "all .2s",
+                    "&:has(.Mui-checked)": {
+                      borderColor: "rgba(255, 0, 89, 1)",
+                      background: "rgba(255, 0, 89, 0.04)",
+                    },
+                    "& .MuiRadio-root": { color: "#9E9E9E" },
+                    "& .MuiRadio-root.Mui-checked": {
+                      color: "rgba(255, 0, 89, 1)",
+                    },
+                    "& .MuiFormControlLabel-label": {
+                      flex: 1,
+                      minWidth: 0,
+                      display: "grid",
+                      gridTemplateColumns: "auto minmax(0, 1fr) auto",
+                      alignItems: "center",
+                      columnGap: { xs: "12px", sm: "24px" },
+                      fontFamily: "inherit",
+                    },
+                    "& .MuiFormControlLabel-label > div:nth-of-type(1) svg": {
+                      display: "block",
+                      color: "#555",
+                      fontSize: { xs: "26px", sm: "32px" },
+                    },
+                    "& h5": {
+                      fontFamily: "inherit",
+                      fontWeight: 700,
+                      fontSize: { xs: "13px", sm: "14px" },
+                    },
+                    "& p": {
+                      margin: 0,
+                      fontFamily: "inherit",
+                      color: "#555",
+                      fontSize: { xs: "11px", sm: "12px" },
+                    },
+                    "& .MuiFormControlLabel-label > div:nth-of-type(3)": {
+                      fontWeight: 700,
+                      whiteSpace: "nowrap",
+                      fontSize: { xs: "13px", sm: "14px" },
+                    },
+                  }}
                   label={
                     <>
                       <Box>
@@ -279,12 +436,37 @@ export default function CheckOuts() {
             </FormControl>
           </Box>
 
-          <Button type="button" onClick={handleOrder}>
+          <Button
+            type="button"
+            onClick={handleOrder}
+            sx={{
+              justifySelf: { xs: "stretch", sm: "end" },
+              minWidth: { sm: "220px" },
+              height: "48px",
+              textTransform: "none",
+              fontFamily: "'Lora', Georgia, serif",
+              fontWeight: 700,
+              fontSize: "16px",
+              color: "#fff",
+              borderRadius: "10px",
+              background: "linear-gradient(180deg, #ff2d78 0%, #ff0059 100%)",
+              "&:hover": {
+                background: "linear-gradient(180deg, #ff0059 0%, #d90049 100%)",
+              },
+            }}
+          >
             Place Order ✓
           </Button>
         </Box>
 
-        <Box>
+        <Box
+          sx={{
+            width: "100%",
+            minWidth: 0,
+            position: { md: "sticky" },
+            top: { md: "24px" },
+          }}
+        >
           <OrderSummary
             numItems={orderSummary.data.summary.itemsCount}
             Subtotal={orderSummary.data.summary.subtotal}

@@ -8,7 +8,6 @@ import ProtectRouteAdmin from "./ProtectRouteAdmin.jsx";
 import Category from "../pages/Category.jsx";
 import Carts from "../pages/Carts.jsx";
 import Favorites from "../pages/Favorites.jsx";
-import Profile from "../pages/Profile.jsx";
 import Dashboard from "../pages/Dashboard.jsx";
 import ProductsDetails from "../pages/ProductDetails.jsx";
 import Landing from "../pages/Landing.jsx";
@@ -18,6 +17,7 @@ import NotFound from "../pages/NotFound.jsx";
 import { Routes, Route, Navigate } from "react-router-dom";
 import CheckOuts from "../pages/CheckOut.jsx";
 import OrderPlaced from "../pages/OrderPlaced.jsx";
+import Orders from "../pages/Orders.jsx";
 export default function AppRoutes() {
   return (
     <Routes>
@@ -32,7 +32,7 @@ export default function AppRoutes() {
           }
         />
         <Route
-          path="home/:id"
+          path="/:id"
           element={
             <ProtectedRouteUser>
               <Category />
@@ -72,10 +72,10 @@ export default function AppRoutes() {
           }
         />
         <Route
-          path="/profile"
+          path="/orders"
           element={
             <ProtectedRouteUser>
-              <Profile />
+              <Orders />
             </ProtectedRouteUser>
           }
         />

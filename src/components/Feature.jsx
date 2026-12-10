@@ -6,7 +6,7 @@ import SecurityOutlinedIcon from "@mui/icons-material/SecurityOutlined";
 import CachedOutlinedIcon from "@mui/icons-material/CachedOutlined";
 import SupportAgentOutlinedIcon from "@mui/icons-material/SupportAgentOutlined";
 
-export default function Feature({ style }) {
+export default function Feature({ position, style }) {
   const dataFeature = [
     {
       id: 1,
@@ -52,32 +52,47 @@ export default function Feature({ style }) {
     },
   ];
   return (
-    <Box sx={{ ...style, background: "rgba(252, 235, 245, 1)", borderRadius:"12px" }}>
+    <Box
+      sx={{
+        ...style,
+        borderRadius: "12px",
+        padding:
+          position === "cart" || position === "order"
+            ? { xs: "6px", sm: "8px", lg: "10px" }
+            : "",
+      }}
+    >
       {dataFeature.map((item) => {
         return (
           <Box
-            sx={{ display: "grid", gridTemplateColumns: "1fr" }}
+            sx={{
+              display: "grid",
+              gridTemplateColumns: "1fr",
+            }}
             key={item.id}
           >
             <Typography
               component={"div"}
               sx={{
-                background: "#FDECF4",
+                background:
+                  position === "cart" || position === "order" ? "" : "#FDECF4",
                 color: "#FF0062",
-                width: "30px",
-                height: "30px",
+                width:
+                  position === "cart" || position === "order" ? "" : "50px",
+                height:
+                  position === "cart" || position === "order" ? "" : "50px",
                 display: "grid",
                 placeItems: "center",
                 borderRadius: "16px",
-                fontSize: {
-                  xs: "14px",
-                  sm: "15px",
-                  md: "16px",
-                  lg: "17px",
-                },
-                padding: {
-                  xs: "8px",
-                },
+                fontSize:
+                  position === "cart" || position === "order"
+                    ? undefined
+                    : {
+                        xs: "12px",
+                        sm: "13px",
+                        md: "14px",
+                        lg: "15px",
+                      },
               }}
             >
               {item.icon}
