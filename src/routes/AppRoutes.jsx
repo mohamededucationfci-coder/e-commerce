@@ -32,7 +32,7 @@ export default function AppRoutes() {
           }
         />
         <Route
-          path="/:id"
+          path="/home/:id"
           element={
             <ProtectedRouteUser>
               <Category />
