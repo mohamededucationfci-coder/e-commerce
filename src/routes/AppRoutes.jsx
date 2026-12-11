@@ -1,23 +1,31 @@
-// Component
-import Register from "../pages/Register";
-import Login from "../pages/Login";
-import Home from "../pages/Home";
-import LayoutUser from "../layouts/LayoutUser";
+// React
+import { lazy } from "react";
+
+// React Route
+import { Routes, Route, Navigate } from "react-router-dom";
+
+// Protected
 import ProtectedRouteUser from "./ProtectedRouteUser.jsx";
 import ProtectRouteAdmin from "./ProtectRouteAdmin.jsx";
-import Category from "../pages/Category.jsx";
-import Carts from "../pages/Carts.jsx";
-import Favorites from "../pages/Favorites.jsx";
-import Dashboard from "../pages/Dashboard.jsx";
-import ProductsDetails from "../pages/ProductDetails.jsx";
-import Landing from "../pages/Landing.jsx";
-import NotFound from "../pages/NotFound.jsx";
 
-// Route
-import { Routes, Route, Navigate } from "react-router-dom";
-import CheckOuts from "../pages/CheckOut.jsx";
-import OrderPlaced from "../pages/OrderPlaced.jsx";
-import Orders from "../pages/Orders.jsx";
+// LayOut
+import LayoutUser from "../layouts/LayoutUser";
+
+// Components
+const Register = lazy(() => import("../pages/Register"));
+const Login = lazy(() => import("../pages/Login"));
+const Home = lazy(() => import("../pages/Home"));
+const Category = lazy(() => import("../pages/Category.jsx"));
+const Carts = lazy(() => import("../pages/Carts.jsx"));
+const Favorites = lazy(() => import("../pages/Favorites.jsx"));
+const Dashboard = lazy(() => import("../pages/Dashboard.jsx"));
+const ProductsDetails = lazy(() => import("../pages/ProductDetails.jsx"));
+const Landing = lazy(() => import("../pages/Landing.jsx"));
+const NotFound = lazy(() => import("../pages/NotFound.jsx"));
+const CheckOuts = lazy(() => import("../pages/CheckOut.jsx"));
+const OrderPlaced = lazy(() => import("../pages/OrderPlaced.jsx"));
+const Orders = lazy(() => import("../pages/Orders.jsx"));
+
 export default function AppRoutes() {
   return (
     <Routes>

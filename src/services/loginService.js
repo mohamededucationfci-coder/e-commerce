@@ -9,7 +9,6 @@ export default async function responseLogin(dataForm) {
     window.localStorage.setItem("Role",  response.data.data.user.role);
     return response;
   } catch (error) {
-    console.log("Full Error:", error.response?.data);
     console.log("Validation Errors:", error.response?.data?.errors);
     throw error;
   }

@@ -2,46 +2,33 @@
 import responseLogin from "../services/loginService";
 
 // Hook
-import { createContext, useContext, useState } from "react";
-
-// Context
-import { GeneralDialog } from "../context/Dialog";
+import { createContext, useState } from "react";
 
 // Route
 import { useNavigate } from "react-router-dom";
+import toast from "react-hot-toast";
 
 export const LoginAuth = createContext([]);
 
 export default function LoginAuthProvider({ children }) {
-  const { dataDialog, setDataDialog } = useContext(GeneralDialog);
   const [dataForm, setDataForm] = useState({ email: "", password: "" });
   const [loadingLogin, setLoadingLogin] = useState(false);
   const navigate = useNavigate();
   async function handleLogin(event) {
     event.preventDefault();
     try {
-      if (loadingLogin) return;
-      setLoadingLogin(true);
+    
       const response = await responseLogin(dataForm);
       setDataForm({ ...dataForm, email: "", password: "" });
       if (response.data.status === `success`) {
-        setDataDialog({
-          ...dataDialog,
-          open: true,
-          severity: "success",
-          content: "Logged in successfully",
-        });
+        toast.success("Logged in successfully");
+
         navigate(
           response.data.data.user.role === "Seller" ? "/dashboard" : "/Home",
         );
       }
     } catch (error) {
-      setDataDialog({
-        ...dataDialog,
-        open: true,
-        severity: "error",
-        content: error.response.data.message,
-      });
+      toast.error(error.response.data.message);
     } finally {
       setLoadingLogin(false);
     }

@@ -10,6 +10,7 @@ import {
 
 // Hook
 import { createContext, useContext, useEffect, useState } from "react";
+import toast from "react-hot-toast";
 export const Cart = createContext(0);
 
 export default function CartProvider({ children }) {
@@ -38,6 +39,7 @@ export default function CartProvider({ children }) {
     try {
       const response = await responseAddCart({ id, Token });
       setRefresh(response.data.data.cart.items.length);
+      toast.success("Product added successfully");
     } catch (error) {
       console.log(error);
     } finally {
@@ -52,6 +54,7 @@ export default function CartProvider({ children }) {
     try {
       const response = await responseDeleteCart({ id, Token });
       setRefresh(response.data.data.cart.items.length);
+      toast.success("Product deleted successfully");
     } catch (error) {
       console.log(error);
     } finally {

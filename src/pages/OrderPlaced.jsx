@@ -69,7 +69,7 @@ const buttonBase = {
 };
 
 export default function OrderPlaced() {
-  const activeStep = 0; // 0 = Order Placed (زي الصورة)
+  const activeStep = 0;
 
   const placedAt = new Date().toLocaleString("en-US", {
     month: "short",

@@ -10,6 +10,7 @@ import {
 
 // Hook
 import { createContext, useContext, useEffect, useState } from "react";
+import toast from "react-hot-toast";
 export const Favorite = createContext([]);
 
 export default function FavoriteProvider({ children }) {
@@ -35,6 +36,7 @@ export default function FavoriteProvider({ children }) {
     try {
       const response = await responseAddFavorite({ id, Token });
       setRefresh(response.data.data.favorite.products.length);
+      toast.success("Product Added successfully");
     } catch (error) {
       console.log(error);
     } finally {
@@ -49,6 +51,7 @@ export default function FavoriteProvider({ children }) {
     try {
       const response = await responseDeleteFavorite({ id, Token });
       setRefresh(response.data.data.favorite.products.length);
+      toast.success("Product deleted successfully");
     } catch (error) {
       console.log(error);
     } finally {

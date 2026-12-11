@@ -13,10 +13,6 @@ export default function TextFields({
   onChange,
   setType,
   setIcon,
-  setTypeV1,
-  setIconV1,
-  setTypeV2,
-  setIconV2,
 }) {
   return (
     <TextField

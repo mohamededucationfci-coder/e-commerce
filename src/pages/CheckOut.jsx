@@ -39,6 +39,7 @@ import { inputsStyles } from "../styles/inputsStyle";
 
 // Service
 import { responseAddOrder } from "../services/order";
+import toast from "react-hot-toast";
 
 export default function CheckOuts() {
   const { orderSummary } = useContext(CheckOut);
@@ -159,7 +160,7 @@ export default function CheckOuts() {
         shippingAddress,
         deliveryMethod,
       });
-      console.log(response);
+      toast.success("Purchase completed successfully");
       navigate(`/home/checkout/${id}/orderplaced`);
     } catch (error) {
       console.log("Order Error:", error.response?.data);

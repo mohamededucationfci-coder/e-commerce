@@ -1,8 +1,10 @@
 // Component
-import { Grid } from "@mui/material";
+import { Box, Grid, Typography } from "@mui/material";
 import Footer from "../components/Footer";
 import Header from "../components/Header";
 
+// React
+import { Suspense } from "react";
 import { Outlet } from "react-router-dom";
 export default function LayoutUser() {
   return (
@@ -18,9 +20,26 @@ export default function LayoutUser() {
           background: "#FCF9FE",
         }}
       >
-        <main>
-          <Outlet />
-        </main>
+        <Suspense
+          fallback={
+            <Box
+              sx={{
+                width: "100%",
+                height: "60vh",
+                display: "grid",
+                placeItems: "center",
+              }}
+            >
+              <Typography component={"span"} sx={{ color: "red" }}>
+                Loading...
+              </Typography>
+            </Box>
+          }
+        >
+          <main>
+            <Outlet />
+          </main>
+        </Suspense>
       </Grid>
       <Grid size={12}>
         <Footer />

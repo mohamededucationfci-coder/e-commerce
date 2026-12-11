@@ -5,18 +5,17 @@ import responseRegister from "../services/registerService";
 import validationRegister from "../utils/validationRegister";
 
 // Hook
-import { createContext, useContext, useState } from "react";
-
-// Context
-import { GeneralDialog } from "../context/Dialog";
+import { createContext, useState } from "react";
 
 // Route
 import { useNavigate } from "react-router-dom";
 
+// Toast
+import toast from "react-hot-toast";
+
 export const RegisterAuth = createContext([]);
 
 export default function RegisterAuthProvider({ children }) {
-  const { dataDialog, setDataDialog } = useContext(GeneralDialog);
   const [loadingRegister, setLoadingRegister] = useState(false);
 
   const [errors, setErrors] = useState({});
@@ -59,20 +58,10 @@ export default function RegisterAuthProvider({ children }) {
         navigate(
           response.data.data.user.role === "Seller" ? "/dashboard" : "/Home",
         );
+        toast.success("The account has been created successfully.");
       }
-      setDataDialog({
-        ...dataDialog,
-        open: true,
-        severity: "success",
-        content: "The account has been created successfully.",
-      });
     } catch (error) {
-      setDataDialog({
-        ...dataDialog,
-        open: true,
-        severity: "error",
-        content: error.response.data.message,
-      });
+      toast.error(error.response.data.message);
     } finally {
       setLoadingRegister(false);
     }
