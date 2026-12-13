@@ -17,7 +17,8 @@ export default function LoginAuthProvider({ children }) {
   async function handleLogin(event) {
     event.preventDefault();
     try {
-    
+      if (loadingLogin) return;
+      setLoadingLogin(true);
       const response = await responseLogin(dataForm);
       setDataForm({ ...dataForm, email: "", password: "" });
       if (response.data.status === `success`) {
