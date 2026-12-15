@@ -14,7 +14,7 @@ import SEO from "../components/SEO";
 import beautyimghome from "../assets/images/beautyimghome.jpg";
 
 // Hook
-import { useContext } from "react";
+import { useContext, useMemo } from "react";
 
 // Context
 import { Category } from "../context/Category";
@@ -37,6 +37,12 @@ export default function Home() {
     gridTemplateColumns: "1fr",
     gridTemplateAreas: `"img" "content" "added"`,
   };
+
+  const topRate = useMemo(() => {
+    return dataProduct.filter((product) => {
+      return product.rating > 3;
+    });
+  }, [dataProduct]);
 
   return (
     <Box
@@ -90,11 +96,11 @@ export default function Home() {
         sx={{ display: "grid", gap: "12px", gridTemplateColumns: "1fr" }}
       >
         <Box>
-          <HeadSections title={"best sellers"} quantity={""} />
+          <HeadSections title={"best sellers"} quantity={topRate.length} />
         </Box>
         <Grid container spacing={{ xs: 0.5, md: 1 }}>
-          {dataProduct?.map((product) => {
-            return product.rating > 3 ? (
+          {topRate.map((product) => {
+            return (
               <Grid key={product._id} size={{ xs: 6, sm: 4, md: 3, lg: 2 }}>
                 <ProductCard
                   style={styleCard}
@@ -111,8 +117,6 @@ export default function Home() {
                   isFavorite={product.isFavorite}
                 />
               </Grid>
-            ) : (
-              <></>
             );
           })}
         </Grid>

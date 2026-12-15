@@ -21,11 +21,23 @@ function App() {
                   <Toaster
                     position="top-center"
                     toastOptions={{
+                      duration: 3000,
+                      style: {
+                        background: "#fff",
+                        color: "#2b2b2b",
+                        padding: "12px 18px",
+                        borderRadius: "16px",
+                        border: "1px solid #FFD3E3",
+                        boxShadow: "0 8px 24px rgba(255, 64, 133, 0.15)",
+                        fontSize: "14px",
+                        fontWeight: 500,
+                      },
                       success: {
-                        iconTheme: { primary: "#FF4085" },
+                        iconTheme: { primary: "#FF4085", secondary: "#fff" },
                       },
                       error: {
-                        iconTheme: { primary: "#E53935" },
+                        iconTheme: { primary: "#E53935", secondary: "#fff" },
+                        style: { border: "1px solid #FFCDD2" },
                       },
                     }}
                   />
