@@ -18,7 +18,17 @@ function App() {
               <CartProvider>
                 <FavoriteProvider>
                   <AppRoutes />
-                  <Toaster position="top-center" />
+                  <Toaster
+                    position="top-center"
+                    toastOptions={{
+                      success: {
+                        iconTheme: { primary: "#FF4085" },
+                      },
+                      error: {
+                        iconTheme: { primary: "#E53935" },
+                      },
+                    }}
+                  />
                 </FavoriteProvider>
               </CartProvider>
             </CheckOutProvider>
