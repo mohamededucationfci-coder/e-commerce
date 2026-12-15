@@ -15,6 +15,7 @@ import { CheckOut } from "../context/CheckOut";
 // Component
 import ProductCard from "../components/ProductCard";
 import Feature from "../components/Feature";
+import SEO from "../components/SEO";
 
 // Icon
 import ElectricBoltOutlinedIcon from "@mui/icons-material/ElectricBoltOutlined";
@@ -48,6 +49,7 @@ export default function ProductsDetails() {
 
   return (
     <Box>
+      <SEO title={dataProduct.title} description={dataProduct.title} />
       <Container
         maxWidth="md"
         sx={{ paddingBlock: { xs: "24px", md: "40px" } }}

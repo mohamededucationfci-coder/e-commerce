@@ -8,6 +8,7 @@ import { Box, Container, Grid } from "@mui/material";
 import CategoryBanner from "../components/CategoryBanner";
 import HeadSections from "../components/HeadSections";
 import SubCategoryCard from "../components/SubCategoryCard";
+import SEO from "../components/SEO";
 
 // IMG
 import beautyimghome from "../assets/images/beautyimghome.jpg";
@@ -41,6 +42,10 @@ export default function Home() {
     <Box
       sx={{ display: "grid", gridTemplateColumns: "1fr", gap: { xs: "24px" } }}
     >
+      <SEO
+        title="Beauty & Makeup Store"
+        description="Shop foundation, lipstick, eyeshadow and more at bariq. New arrivals and best sellers with fast delivery across Egypt."
+      />
       <Box sx={{ background: "#FFF2F6" }}>
         <Container maxWidth="xl">
           <CategoryBanner

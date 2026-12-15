@@ -17,6 +17,7 @@ import {
 import CategoryBanner from "../components/CategoryBanner";
 import TextFields from "../components/TextField";
 import OrderSummary from "../components/OrderSummary";
+import SEO from "../components/SEO";
 
 // Context
 import { CheckOut } from "../context/CheckOut";
@@ -169,6 +170,10 @@ export default function CheckOuts() {
 
   return (
     <Box>
+      <SEO
+        title="Checkout"
+        description="Enter your delivery details and complete your bariq order."
+      />
       <Container
         maxWidth="xl"
         sx={{

@@ -2,6 +2,7 @@
 import { Box, CardMedia, Container, Typography } from "@mui/material";
 
 // Component
+import SEO from "../components/SEO";
 import Feature from "../components/Feature";
 import Buttons from "../components/Button";
 import { Link } from "react-router-dom";
@@ -36,6 +37,11 @@ export default function Landing() {
         placeItems: "center",
       }}
     >
+      <SEO
+        title="Beauty Made Simple"
+        description="Discover makeup, skincare and beauty essentials at bariq. Shop your favorite brands with fast delivery across Egypt."
+        path="/"
+      />
       <Container maxWidth="lg">
         <Box
           sx={{
@@ -158,6 +164,7 @@ export default function Landing() {
                 objectFit: "cover",
               }}
               component="img"
+              loading="lazy"
               alt="Beauty image"
               image={BeautyImage}
             />

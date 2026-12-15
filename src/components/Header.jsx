@@ -1,18 +1,13 @@
-// Styles
-import { inputsStyles } from "../styles/inputsStyle";
-
 // MUI
 import { Badge, Box, Container, IconButton } from "@mui/material";
 
 // Component
 import NavBar from "./NavBar";
 import BrandLogo from "./BrandLogo";
-import TextFields from "./TextField";
 
 // Icon
 import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
 import FavoriteBorderOutlinedIcon from "@mui/icons-material/FavoriteBorderOutlined";
-import SearchIcon from "@mui/icons-material/Search";
 import LogoutIcon from "@mui/icons-material/Logout";
 
 // Route
@@ -23,16 +18,13 @@ import { Cart } from "../context/Cart";
 import { Favorite } from "../context/Favorite";
 
 // Hook
-import { useContext, useState } from "react";
+import { useContext } from "react";
 
 export default function Header() {
   const { cartProduct } = useContext(Cart);
   const { favoriteProduct } = useContext(Favorite);
   const navigate = useNavigate();
-  const [valueSearch, setValueSearch] = useState("");
-  function handleSearchInput(event) {
-    setValueSearch(event.target.value);
-  }
+ 
   const handleLogout = () => {
     localStorage.removeItem("Token");
     navigate("/login", { replace: true });
@@ -61,14 +53,7 @@ export default function Header() {
           />
         </Box>
         <Box component="form" sx={{ gridArea: "textFields" }}>
-          <TextFields
-            sx={inputsStyles}
-            type="search"
-            value={valueSearch}
-            label=""
-            icon={<SearchIcon />}
-            onChange={handleSearchInput}
-          />
+          <Box />
         </Box>
         <Box
           sx={{

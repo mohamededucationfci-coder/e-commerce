@@ -7,6 +7,7 @@ import { useContext } from "react";
 // Component
 import TextFields from "../components/TextField";
 import Buttons from "../components/Button";
+import SEO from "../components/SEO";
 
 // MUI
 import Box from "@mui/material/Box";
@@ -106,6 +107,10 @@ export default function Register() {
           "linear-gradient(to right , #FFF1F8 , #FDE5F1 ,#FFF5FA)",
       }}
     >
+      <SEO
+        title="Create Account"
+        description="Join bariq to shop beauty essentials, save favorites and track your orders."
+      />
       <Container maxWidth="lg">
         <Box
           sx={{
@@ -131,6 +136,7 @@ export default function Register() {
                 objectFit: "cover",
               }}
               component="img"
+              loading="lazy"
               alt="BeautyImage"
               image={BeautyImage}
             />

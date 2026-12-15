@@ -19,8 +19,7 @@ export default function Footer() {
     { id: 1, name: "Mohamed Shehta", phone: "01124931485" },
     { id: 2, name: "eman nabil", phone: "01023712541" },
     { id: 3, name: "aya mostafa", phone: "01008907962" },
-    { id: 4, name: "hoda mostafa", phone: "01008907962" },
-    { id: 4, name: "rawan mostafa", phone: "01008907962" },
+    { id: 4, name: "rawan abduallah", phone: "01208251672" },
   ];
 
   const columnSize = { xs: 12, sm: 6, md: 4, lg: 3 };

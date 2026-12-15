@@ -12,6 +12,9 @@ import useOrders from "../hooks/Orders";
 // Icon
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 
+// Components
+import SEO from "../components/SEO";
+
 export default function Orders() {
   const orders = useOrders();
 
@@ -35,6 +38,10 @@ export default function Orders() {
 
   return (
     <Container maxWidth="lg" sx={{ py: { xs: 3, lg: 5 } }}>
+      <SEO
+        title="Your Orders"
+        description="Track and review your bariq orders."
+      />
       <Typography
         variant="h4"
         sx={{

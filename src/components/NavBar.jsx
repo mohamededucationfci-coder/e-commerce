@@ -20,10 +20,13 @@ export default function NavBar({ position, sx, colorLink, colorLinkActive }) {
           color: colorLink,
         },
         "& a.active": {
-          textDecoration: position === "head" ? "underline" : undefined,
+          textDecoration: "none",
           textUnderlineOffset: "6px",
-          color: colorLinkActive,
+          background: colorLinkActive,
           textDecorationThickness: "1.5px",
+          padding: "5px 15px",
+          borderRadius: "12px",
+          color: "#ffffff",
         },
         gridTemplateColumns:
           position === "head"

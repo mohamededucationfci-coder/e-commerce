@@ -1,5 +1,9 @@
+// MUI
 import { Box, Typography, Button } from "@mui/material";
 import { Link } from "react-router-dom";
+
+// Components
+import SEO from "../components/SEO";
 
 const ACCENT = "#FF0062";
 const ACCENT_DARK = "#D90052";
@@ -20,6 +24,10 @@ export default function NotFound() {
         bgcolor: "#f8fafc",
       }}
     >
+      <SEO
+        title="Page Not Found"
+        description="The page you are looking for does not exist. Go back to bariq and keep shopping."
+      />
       <Typography
         component="h1"
         sx={{

@@ -74,6 +74,8 @@ export default function ProductCard({
           },
           ...border,
         }}
+        component="img"
+        loading="lazy"
         image={url}
         title={title}
       />

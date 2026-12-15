@@ -7,6 +7,7 @@ import { useContext, useState } from "react";
 // Component
 import TextFields from "../components/TextField";
 import Buttons from "../components/Button";
+import SEO from "../components/SEO";
 
 // MUI
 import Box from "@mui/material/Box";
@@ -74,6 +75,10 @@ export default function Login() {
           "linear-gradient(to right , #FFF1F8 , #FDE5F1 ,#FFF5FA)",
       }}
     >
+      <SEO
+        title="Login"
+        description="Log in to your bariq account to track orders and save your favorites."
+      />
       <Container maxWidth="lg">
         <Box
           sx={{
@@ -99,6 +104,7 @@ export default function Login() {
                 objectFit: "cover",
               }}
               component="img"
+              loading="lazy"
               alt="green iguana"
               image={BeautyImage}
             />

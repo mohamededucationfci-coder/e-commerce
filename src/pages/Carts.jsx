@@ -3,6 +3,7 @@ import cartImg from "../assets/images/cartImg.png";
 
 // Component
 import CategoryBanner from "../components/CategoryBanner";
+import SEO from "../components/SEO";
 import ProductCard from "../components/ProductCard";
 import HeadSections from "../components/HeadSections";
 import Feature from "../components/Feature";
@@ -29,7 +30,6 @@ import ElectricBoltOutlinedIcon from "@mui/icons-material/ElectricBoltOutlined";
 export default function Carts() {
   const [quantity, setQuantity] = useState({});
   const { cartProduct } = useContext(Cart);
-  console.log(cartProduct);
   const { handleOrderSummary } = useContext(CheckOut);
   useEffect(() => {
     setQuantity((prev) => {
@@ -49,7 +49,10 @@ export default function Carts() {
         gap: "24px",
       }}
     >
-      {" "}
+      <SEO
+        title="Your Cart"
+        description="Review the items in your bariq cart and proceed to checkout."
+      />{" "}
       <Grid
         sx={{
           background: "#FDE7EF",

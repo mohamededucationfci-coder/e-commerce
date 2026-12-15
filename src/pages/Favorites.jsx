@@ -5,6 +5,7 @@ import FavoriteImgBanner from "../assets/images/FavoriteImgBanner.jpg";
 import CategoryBanner from "../components/CategoryBanner";
 import ProductCard from "../components/ProductCard";
 import HeadSections from "../components/HeadSections";
+import SEO from "../components/SEO";
 
 // Context
 import { Favorite } from "../context/Favorite";
@@ -26,7 +27,10 @@ export default function Favorites() {
         gap: { xs: "24px" },
       }}
     >
-      {" "}
+      <SEO
+        title="Your Favorites"
+        description="View the beauty products you saved at bariq."
+      />{" "}
       <Grid
         sx={{
           background: "#FDE7EF",
@@ -90,7 +94,7 @@ export default function Favorites() {
           ) : (
             <Grid
               sx={{
-                textTransform:"capitalize",
+                textTransform: "capitalize",
                 background: "rgba(252, 235, 245, 1)",
                 borderRadius: "16px",
                 width: "100%",
@@ -105,7 +109,6 @@ export default function Favorites() {
                   fontSize: { xs: "20px", sm: "24px", lg: "28px" },
                   fontWeight: 500,
                   textAlign: "center",
-                  
                 }}
               >
                 no items in your wishlist yet !

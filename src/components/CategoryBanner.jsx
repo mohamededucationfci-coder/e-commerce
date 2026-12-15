@@ -70,6 +70,7 @@ export default function CategoryBanner({
       </Box>
       <Box
         component="img"
+        loading="lazy"
         sx={{
           height: { xs: "90px", sm: "100%" },
           width: { xs: "100%", sm: "300px", md: "500px", lg: "550px" },
