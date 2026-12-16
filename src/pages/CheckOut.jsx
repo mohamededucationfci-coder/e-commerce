@@ -210,7 +210,6 @@ export default function CheckOuts() {
             border: "1px solid #ECECEC",
             borderRadius: "16px",
             padding: { xs: "12px", sm: "20px" },
-            // كل سكشن (Contact / Shipping / Delivery) يبقى كارت
             "& > div": {
               boxSizing: "border-box",
               minWidth: 0,
@@ -219,7 +218,6 @@ export default function CheckOuts() {
               borderRadius: "12px",
               padding: { xs: "12px", sm: "16px" },
             },
-            // عناوين السكاشن
             "& .MuiTypography-h4": {
               fontFamily: "'Lora', Georgia, serif",
               fontWeight: 700,

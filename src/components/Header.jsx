@@ -24,7 +24,7 @@ export default function Header() {
   const { cartProduct } = useContext(Cart);
   const { favoriteProduct } = useContext(Favorite);
   const navigate = useNavigate();
- 
+
   const handleLogout = () => {
     localStorage.removeItem("Token");
     navigate("/login", { replace: true });
@@ -120,7 +120,7 @@ export default function Header() {
               fontFamily: "Inter",
               textTransform: "capitalize",
               justifyContent: "center",
-              gap: { xs: "10px", sm: "15", md: "20px", lg: "28px" },
+              gap: { xs: "10px", sm: "15px", md: "20px", lg: "28px" },
               fontSize: "16px",
             }}
             colorLink="#080808"
