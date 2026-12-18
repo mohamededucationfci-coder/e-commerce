@@ -11,7 +11,6 @@ import {
 // Component
 import Feature from "../components/Feature";
 import Buttons from "../components/Button";
-import SEO from "../components/SEO";
 
 // Icon
 import LocalShippingOutlinedIcon from "@mui/icons-material/LocalShippingOutlined";
@@ -88,10 +87,6 @@ export default function OrderPlaced() {
         py: { xs: 4, md: 5 },
       }}
     >
-      <SEO
-        title="Order Placed"
-        description="Thank you for your order. Your bariq purchase has been placed successfully."
-      />
       <Container
         maxWidth="lg"
         sx={{
