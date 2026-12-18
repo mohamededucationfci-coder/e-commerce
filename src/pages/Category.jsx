@@ -6,7 +6,6 @@ import ProductCard from "../components/ProductCard";
 import CategoryBanner from "../components/CategoryBanner";
 import SubCategoryCard from "../components/SubCategoryCard";
 import HeadSections from "../components/HeadSections";
-import SEO from "../components/SEO";
 
 // MUI
 import { Box, Container, Grid } from "@mui/material";
@@ -36,7 +35,6 @@ export default function Category() {
         gap: { xs: "24px" },
       }}
     >
-      <SEO title={dataBanner?.title} description={dataBanner?.description} />
       <Box
         sx={{
           background: "#FFF2F6",
